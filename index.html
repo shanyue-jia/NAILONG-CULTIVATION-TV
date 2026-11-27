@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>养成TV·妈格测试｜你会是哪一种天气？</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F8EFDF'/%3E%3Ccircle cx='32' cy='28' r='13' fill='%23F5C84C'/%3E%3Cpath d='M14 46h36' stroke='%232B2723' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#f8efdf; --paper:#fffdf8; --ink:#28241e; --muted:#75695b;
+  --line:rgba(63,49,33,.14); --coral:#ea5c3d; --sun:#f5c84c; --sun-soft:#fdf0be;
+  --sky:#76b2d1; --sky-soft:#e9f4f8; --sage:#779f82; --sage-soft:#eaf2e9;
+  --shadow:0 18px 46px rgba(76,55,28,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--cream);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(circle at 6% 4%,rgba(245,200,76,.32),transparent 32rem),
+    radial-gradient(circle at 96% 24%,rgba(118,178,209,.24),transparent 28rem),
+    radial-gradient(circle at 40% 96%,rgba(234,92,61,.08),transparent 26rem),
+    var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.22;
+  background-image:radial-gradient(rgba(58,44,27,.18) .55px,transparent .7px);
+  background-size:9px 9px;mix-blend-mode:multiply;
+}
+button{font:inherit;color:inherit}
+button,a{outline:none}
+button:focus-visible,a:focus-visible{box-shadow:0 0 0 3px rgba(118,178,209,.55)!important}
+.app{width:100%;max-width:480px;min-height:100svh;margin:0 auto;padding:18px 20px 34px;display:flex;flex-direction:column;position:relative;z-index:1}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 18px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;letter-spacing:-.4px}
+.brand-mark{width:26px;height:26px;border-radius:50%;background:var(--sun);border:1.5px solid var(--ink);position:relative;flex:0 0 26px}
+.brand-mark::before{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:2px;background:var(--ink);border-radius:99px}
+.brand-mark::after{content:"";position:absolute;left:7px;right:7px;bottom:4px;height:1px;background:var(--ink);opacity:.45;border-radius:99px}
+.masthead-meta{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.masthead-meta span{padding:4px 7px;border:1px solid var(--line);border-radius:99px;background:rgba(255,253,248,.55)}
+.view{display:none;flex:1;flex-direction:column;min-width:0}
+.view.is-active{display:flex;animation:view-in .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes view-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-kicker,.section-kicker{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.12em}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px rgba(234,92,61,.14)}
+.start-art{margin:2px 0 20px;border:1.5px solid rgba(63,49,33,.16);border-radius:30px;overflow:hidden;background:#fff8e9;box-shadow:0 12px 28px rgba(76,55,28,.08)}
+.start-art svg{display:block;width:100%;height:auto;aspect-ratio:440/170}
+.hero-title{margin:8px 0 12px;font-size:clamp(36px,10.2vw,47px);line-height:1.12;letter-spacing:-2.2px;font-weight:900}
+.hero-sub{margin:0;font-size:15px;line-height:1.75;color:var(--muted);max-width:42em}
+.forecast{margin:22px 0 18px;background:var(--paper);border:1.5px solid rgba(63,49,33,.13);border-radius:24px;padding:15px 14px 13px;box-shadow:0 8px 24px rgba(76,55,28,.07)}
+.forecast-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 3px 11px;border-bottom:1px dashed var(--line)}
+.forecast-head b{font-size:13px;font-weight:900;letter-spacing:-.2px}
+.forecast-head small{font-size:11px;color:var(--muted)}
+.forecast-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:12px 0 8px}
+.forecast-item{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.forecast-item .icon{width:22px;height:22px;margin-bottom:2px}
+.forecast-item b{font-size:16px;font-weight:900;line-height:1}
+.forecast-item small{font-size:9.5px;color:var(--muted);white-space:nowrap}
+.forecast-foot{display:flex;justify-content:space-between;gap:8px;padding:9px 3px 0;border-top:1px dashed var(--line);font-size:10.5px;font-weight:700;color:var(--muted)}
+.forecast-foot span{display:flex;align-items:center;gap:5px}
+.forecast-foot i{width:6px;height:6px;border-radius:50%;background:var(--sun);flex:0 0 6px}
+.forecast-foot span:last-child i{background:var(--sky)}
+.btn{width:100%;min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:19px;border:1.5px solid var(--ink);font-weight:900;font-size:18px;color:var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;text-decoration:none;letter-spacing:-.3px}
+.btn:active{transform:translateY(3px)}
+.btn-primary{background:var(--sun);box-shadow:0 5px 0 var(--ink)}
+.btn-primary:active{box-shadow:0 2px 0 var(--ink)}
+.btn-coral{background:var(--coral);color:#fffaf3;border-color:#c6432a;box-shadow:0 5px 0 #b93e27}
+.btn-coral:active{box-shadow:0 2px 0 #b93e27}
+.btn-ghost{background:rgba(255,253,248,.62);box-shadow:none;border-color:rgba(63,49,33,.24);color:var(--ink)}
+.btn .btn-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.15}
+.btn .btn-copy small{font-size:10.5px;font-weight:700;opacity:.66;letter-spacing:0}
+.btn .btn-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(40,36,30,.1);flex:0 0 34px}
+.btn .icon{width:20px;height:20px}
+.disclaimer{margin:16px 0 0;text-align:center;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.quiz-top{padding:4px 2px 18px}
+.progress-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.progress-meta strong{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.progress-segments{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin-top:10px}
+.seg{height:7px;border-radius:99px;background:rgba(63,49,33,.12);transition:background .3s ease,transform .3s ease}
+.seg.done{background:var(--coral)}
+.seg.current{background:var(--sun);transform:scaleY(1.35)}
+.quiz-card{background:var(--paper);border:1.5px solid rgba(63,49,33,.14);border-radius:28px;padding:25px 20px 19px;box-shadow:var(--shadow)}
+.quiz-card.q-enter{animation:q-in .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes q-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.q-number{font-size:11px;font-weight:900;color:var(--coral);letter-spacing:.15em}
+.question-text{margin:10px 0 0;font-size:25px;line-height:1.5;letter-spacing:-.7px;font-weight:900;min-height:2.9em}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:#fff;border:1.5px solid rgba(63,49,33,.16);border-radius:18px;padding:14px 14px 14px 13px;font-size:16px;line-height:1.55;min-height:58px;cursor:pointer;transition:opacity .22s ease,transform .18s ease,border-color .18s ease,background .18s ease}
+.option:active{transform:scale(.985)}
+.opt-letter{width:31px;height:31px;flex:0 0 31px;border-radius:50%;display:grid;place-items:center;background:#f3eadb;font-size:12.5px;font-weight:900;color:#5e5143;margin-top:1px}
+.opt-text{flex:1;min-width:0}
+.option.selected{background:var(--sun-soft);border-color:var(--ink);box-shadow:0 3px 0 rgba(40,36,30,.22)}
+.option.selected .opt-letter{background:var(--sun);color:var(--ink)}
+.quiz-card.is-locked .option:not(.selected){opacity:.4;transform:scale(.987)}
+.quiz-card.is-locked .option{cursor:default}
+.quiz-note{margin:15px 2px 0;text-align:center;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.result-view{gap:16px}
+.result-hero{position:relative;overflow:hidden;background:var(--paper);border:1.5px solid rgba(63,49,33,.14);border-radius:32px;padding:26px 22px 22px;box-shadow:var(--shadow)}
+.hero-weather{position:absolute;right:-8px;top:-12px;width:158px;height:128px;opacity:.9;pointer-events:none}
+.result-hero .hero-kicker{position:relative}
+.result-name{position:relative;margin:12px 0 10px;font-size:clamp(40px,11vw,50px);line-height:1.08;letter-spacing:-2.6px;font-weight:900}
+.result-hook{position:relative;margin:0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:19px;line-height:1.78;color:#5c5043;font-weight:600}
+.pole-row{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pole-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:99px;background:#f5ecdd;border:1px solid rgba(63,49,33,.1);font-size:10px;font-weight:800;color:var(--muted)}
+.pole-pill b{font-size:14px;color:var(--ink);font-weight:900}
+.scene-card{background:#efe0c5;border:1.5px solid rgba(63,49,33,.12);border-radius:24px;padding:19px 20px 20px;position:relative}
+.scene-label{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:900;color:#765b34;letter-spacing:.1em}
+.scene-label::before{content:"";width:15px;height:1.5px;background:#765b34;opacity:.65}
+.scene-text{margin:9px 0 0;font-size:18px;line-height:1.62;font-weight:800;color:var(--ink)}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:12px 3px 0}
+.section-title{margin:5px 0 0;font-size:22px;line-height:1.2;font-weight:900;letter-spacing:-.8px}
+.report-card{background:var(--paper);border:1.5px solid rgba(63,49,33,.13);border-radius:26px;overflow:hidden;box-shadow:0 10px 28px rgba(76,55,28,.06)}
+.dim-row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:13px;padding:19px 17px;border-bottom:1px solid var(--line)}
+.dim-row:last-child{border-bottom:0}
+.dim-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
+.dim-icon .icon{width:23px;height:23px}
+.tone-risk{background:#fde4d9;color:#c5472d}.tone-explain{background:var(--sky-soft);color:#467d97}
+.tone-communicate{background:var(--sage-soft);color:#54795d}.tone-boundary{background:#f1e8f2;color:#81617f}
+.dim-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px}
+.dim-axis{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.08em}
+.dim-pole{min-width:25px;padding:3px 7px;border-radius:99px;background:#f4ebdc;text-align:center;font-size:13px;font-weight:900}
+.dim-text{margin:7px 0 0;font-size:14.5px;line-height:1.72;color:#4e453a}
+.egg-card{background:var(--sun-soft);border:1.5px dashed #bb9d3b;border-radius:22px;padding:16px 18px 17px}
+.egg-label{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#796017}
+.egg-label .icon{width:16px;height:16px}
+.egg-text{margin:7px 0 0;font-size:16px;line-height:1.6;font-weight:800}
+.extra-card{background:var(--paper);border:1.5px solid rgba(63,49,33,.13);border-radius:26px;padding:20px 18px;box-shadow:0 10px 28px rgba(76,55,28,.06)}
+.extra-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.extra-title{margin:5px 0 0;font-size:21px;line-height:1.2;font-weight:900;letter-spacing:-.6px}
+.extra-note{font-size:9.5px;color:var(--muted);white-space:nowrap;padding-bottom:2px}
+.stat-row{margin-top:18px}
+.stat-line{display:flex;align-items:center;gap:8px}
+.stat-label{font-size:14px;font-weight:900}
+.stat-badge{padding:3px 8px;border-radius:99px;font-size:12px;font-weight:900;line-height:1.2}
+.level-low{background:var(--sage-soft);color:#52724f}.level-mid{background:var(--sun-soft);color:#846714}.level-high{background:#fde1d7;color:#af3d27}
+.stat-num{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat-track{height:9px;border-radius:99px;background:#efe6d7;overflow:hidden;margin-top:8px}
+.stat-track i{display:block;width:0;height:100%;border-radius:99px;transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.fire-fill{background:linear-gradient(90deg,#f3a443,var(--coral))}
+.abstract-fill{background:linear-gradient(90deg,#a6d6e5,#5d9aba)}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.share-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(35,28,20,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.share-overlay.open{display:flex}
+.share-panel{width:min(100%,430px);max-height:92svh;overflow:auto;background:var(--cream);border:1.5px solid rgba(255,255,255,.32);border-radius:27px;padding:16px;box-shadow:0 28px 80px rgba(0,0,0,.28);animation:panel-in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panel-in{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.share-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1px 2px 12px}
+.share-head h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.3px}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:var(--paper);border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:0 0 36px}
+.icon-btn .icon{width:18px;height:18px}
+.share-img-wrap{background:#e7d7be;border-radius:15px;padding:4px;overflow:hidden}
+.share-img-wrap img{display:block;width:100%;height:auto;border-radius:12px}
+.share-tip{margin:11px 3px 12px;font-size:10.5px;line-height:1.55;color:var(--muted);text-align:center}
+body.modal-open{overflow:hidden}
+.icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:359px){
+  .app{padding-left:15px;padding-right:15px}
+  .question-text{font-size:22px}
+  .option{font-size:15px}
+  .forecast-item small{font-size:8.5px}
+  .result-name{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>养成TV</span></div>
+    <div class="masthead-meta">妈格测试 <span>NO.01</span></div>
+  </header>
+
+  <!-- ===== 视图：开始页 ===== -->
+  <section class="view is-active" id="startView" aria-label="开始页">
+    <div class="start-art" aria-hidden="true">
+      <svg viewBox="0 0 440 170" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fffaf0"></stop><stop offset=".62" stop-color="#f9e9c8"></stop><stop offset="1" stop-color="#f4d99f"></stop>
+          </linearGradient>
+          <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf8"></stop><stop offset="1" stop-color="#fff6e6"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="440" height="170" rx="28" fill="url(#skyGrad)"></rect>
+        <circle cx="338" cy="58" r="76" fill="#f5c84c" opacity=".9"></circle>
+        <circle cx="338" cy="58" r="96" fill="none" stroke="#c6a232" stroke-width="1" stroke-dasharray="2 9" opacity=".4"></circle>
+        <path d="M0 139C55 124 90 137 137 126C192 113 236 132 286 121C340 109 390 128 440 114V170H0Z" fill="#eacb8f" opacity=".55"></path>
+        <g fill="url(#cloudGrad)">
+          <ellipse cx="247" cy="101" rx="61" ry="24"></ellipse>
+          <circle cx="222" cy="92" r="22"></circle><circle cx="250" cy="82" r="27"></circle><circle cx="275" cy="94" r="19"></circle>
+          <ellipse cx="107" cy="52" rx="43" ry="15" opacity=".9"></ellipse>
+          <circle cx="92" cy="45" r="14" opacity=".9"></circle><circle cx="111" cy="38" r="18" opacity=".9"></circle><circle cx="128" cy="46" r="12" opacity=".9"></circle>
+        </g>
+        <g stroke="#7eb6d3" stroke-width="2" stroke-linecap="round" opacity=".7">
+          <path d="M206 124l-4 10"></path><path d="M227 126l-4 10"></path><path d="M248 124l-4 10"></path><path d="M269 126l-4 10"></path>
+        </g>
+        <text x="28" y="43" fill="#75695b" font-size="11" font-weight="700" letter-spacing="2" font-family="PingFang SC, Microsoft YaHei, sans-serif">家庭天气</text>
+        <text x="28" y="91" fill="#28241e" font-size="43" font-weight="900" letter-spacing="-2" font-family="PingFang SC, Microsoft YaHei, sans-serif">?</text>
+        <text x="29" y="112" fill="#75695b" font-size="10" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">答完 18 题揭晓</text>
+      </svg>
+    </div>
+    <div class="hero-kicker"><span class="status-dot"></span>家庭天气 · 今日可测</div>
+    <h1 class="hero-title">如果你养了小奶龙，<br>你会是哪一种天气？</h1>
+
+
+    <div class="forecast" aria-label="测试信息">
+      <div class="forecast-head"><b>今日家庭天气预报</b><small>18 题 · 约 2 分钟</small></div>
+      <div class="forecast-items">
+        <div class="forecast-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun" xlink:href="#i-sun"></use></svg><b>晴</b><small>先扫一眼</small></div>
+        <div class="forecast-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud-sun" xlink:href="#i-cloud-sun"></use></svg><b>多云</b><small>有时放手</small></div>
+        <div class="forecast-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wind" xlink:href="#i-wind"></use></svg><b>有风</b><small>把话拆开</small></div>
+        <div class="forecast-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rain" xlink:href="#i-rain"></use></svg><b>阵雨</b><small>留一盏灯</small></div>
+      </div>
+      <div class="forecast-foot"><span><i></i>局部有爱</span><span><i></i>偶发抽象</span></div>
+    </div>
+
+    <button class="btn btn-primary" id="startBtn" type="button">
+      <span class="btn-copy">开始测试<small>凭第一反应，选你更常做的那个</small></span>
+      <span class="btn-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow" xlink:href="#i-arrow"></use></svg></span>
+    </button>
+    <p class="disclaimer">结果仅供娱乐，不构成育儿建议</p>
+  </section>
+
+  <!-- ===== 视图：答题页 ===== -->
+  <section class="view" id="quizView" aria-label="答题页">
+    <div class="quiz-top">
+      <div class="progress-meta"><span>家庭天气观测中</span><strong id="progressCount">01 / 18</strong></div>
+      <div class="progress-segments" id="progressSegments" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1"></div>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <div class="q-number" id="qNumber">Q01</div>
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="options" id="options"></div>
+    </div>
+    <p class="quiz-note">凭第一反应作答，不用选“更正确”的那个。</p>
+  </section>
+
+  <!-- ===== 视图：结果页 ===== -->
+  <section class="view" id="resultView" aria-label="结果页">
+    <section class="result-hero">
+      <svg class="hero-weather" viewBox="0 0 158 128" aria-hidden="true">
+        <circle cx="108" cy="42" r="38" fill="#f5c84c" opacity=".88"></circle>
+        <circle cx="108" cy="42" r="51" fill="none" stroke="#caa62f" stroke-width="1" stroke-dasharray="2 8" opacity=".38"></circle>
+        <g fill="#eaf4f7"><ellipse cx="82" cy="78" rx="38" ry="15"></ellipse><circle cx="66" cy="70" r="13"></circle><circle cx="84" cy="62" r="18"></circle><circle cx="103" cy="71" r="12"></circle></g>
+        <g stroke="#7cb4cf" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M65 96l-3 8"></path><path d="M79 97l-3 8"></path><path d="M93 96l-3 8"></path></g>
+      </svg>
+      <div class="hero-kicker"><span class="status-dot"></span>你的家庭天气</div>
+      <h1 class="result-name" id="resultName"></h1>
+      <p class="result-hook" id="resultHook"></p>
+      <div class="pole-row" id="poleBadges"></div>
+    </section>
+
+    <section class="scene-card" aria-labelledby="sceneLabel">
+      <div class="scene-label" id="sceneLabel">你的独有场景</div>
+      <p class="scene-text" id="sceneText"></p>
+    </section>
+
+    <div class="section-heading">
+      <div><div class="section-kicker">四维剖面</div><h2 class="section-title">你默认先做哪个动作</h2></div>
+    </div>
+    <section class="report-card" id="dimensions" aria-label="四维模块"></section>
+
+    <div class="egg-card">
+      <div class="egg-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark" xlink:href="#i-spark"></use></svg>今日彩蛋</div>
+      <p class="egg-text" id="eggText"></p>
+    </div>
+
+    <section class="extra-card" aria-labelledby="extraTitle">
+      <div class="extra-head">
+        <div><div class="section-kicker">附加观测</div><h2 class="extra-title" id="extraTitle">今天的你，几度抽象</h2></div>
+        <span class="extra-note">全 18 题</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat-line"><span class="stat-label">火力值</span><span class="stat-badge" id="fireLevel"></span><span class="stat-num" id="fireNum"></span></div>
+        <div class="stat-track"><i class="fire-fill" id="fireBar"></i></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-line"><span class="stat-label">抽象值</span><span class="stat-badge" id="abstractLevel"></span><span class="stat-num" id="abstractNum"></span></div>
+        <div class="stat-track"><i class="abstract-fill" id="abstractBar"></i></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-coral" id="saveBtn" type="button">
+        <span class="btn-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-download" xlink:href="#i-download"></use></svg></span>
+        <span>保存结果图</span>
+      </button>
+      <button class="btn btn-ghost" id="restartBtn" type="button">
+        <span class="btn-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-restart" xlink:href="#i-restart"></use></svg></span>
+        <span>再测一次</span>
+      </button>
+    </div>
+    <p class="disclaimer">结果仅供娱乐，不构成培训建议</p>
+  </section>
+</main>
+
+<div class="share-overlay" id="shareOverlay" aria-hidden="true">
+  <div class="share-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="share-head">
+      <h3 id="shareTitle">分享图已生成</h3>
+      <button class="icon-btn" id="shareClose" type="button" aria-label="关闭分享图"><svg class="icon" viewBox="0 0 24 24"><use href="#i-close" xlink:href="#i-close"></use></svg></button>
+    </div>
+    <div class="share-img-wrap"><img id="sharePreview" alt="妈格测试结果分享图"></div>
+    <p class="share-tip">手机端若没有自动下载，可长按上方图片保存。分享图由原生 Canvas 绘制，尺寸 900 × 1200。</p>
+    <a class="btn btn-primary" id="shareDownload" download="养成TV-妈格测试.png" href="#"><span class="btn-copy">下载图片<small>900 × 1200 PNG</small></span><span class="btn-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-download" xlink:href="#i-download"></use></svg></span></a>
+  </div>
+</div>
+
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></symbol>
+  <symbol id="i-cloud-sun" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.8v1.4M1.8 8h1.4M3.6 3.6l1 1M12.4 3.6l-1 1"></path><path d="M8.5 18h9.8a3.2 3.2 0 0 0 .2-6.4 5.2 5.2 0 0 0-9.9 1.2 3 3 0 0 0-2 .1 2.6 2.6 0 0 0 1.9 5.1Z"></path></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11.5a3 3 0 1 0-2.7-4.3M3 12h15.5a2.8 2.8 0 1 1-2.6 4M3 16h8.5a2.3 2.3 0 1 0-2.2 3"></path></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.5 15h9.8a3.2 3.2 0 0 0 .2-6.4 5.2 5.2 0 0 0-9.9 1.2 3 3 0 0 0-2 .1 2.6 2.6 0 0 0 1.9 5.1Z"></path><path d="M8 18.5l-1 2M12 18.5l-1 2M16 18.5l-1 2"></path></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"></path></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"></path><circle cx="12" cy="12" r="2.8"></circle><path d="M12 6.5v2M12 15.5v2M6.5 12h2M15.5 12h2"></path></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.6 18-3.9-7.5L3 9.6 21 3Z"></path></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M5 4v5a3 3 0 0 0 3 3h8M13 9l3 3-3 3M5 20v-5a3 3 0 0 1 3-3"></path><circle cx="5" cy="3" r="1"></circle><circle cx="5" cy="21" r="1"></circle></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8c0 5-7 9.2-7 9.2Z"></path></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h9A1.5 1.5 0 0 1 17 4.5V21M3 21h18M14 12h.01"></path><path d="M19 4a3 3 0 0 1 0 6"></path></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"></path></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.8 7-6.6 0-2.9-1.7-5.4-4.4-8.4-.7 2.5-2 3.6-3.4 4.7.1-3.1-1.5-5.3-3.1-6.7.2 4.4-4.1 5.5-4.1 10.4 0 3.8 3 6.6 7 6.6Z"></path></symbol>
+  <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12 12c0-1.7-2-2.1-2.8-.8-1 1.7.5 3.9 2.8 3.9 3.4 0 4.7-2.7 4.7-5.1 0-4.1-3.1-6.5-6.6-6.5-4.7 0-7.4 3.3-7.4 6.7"></path></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 19h16"></path></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.2M4 4v6h6"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+</svg>
+
+<script>
+const quiz = {
+  title: "养成TV·m格测试｜如果你养了小奶龙，你会是哪一种天气？",
+  intro: "娱乐向，不构成心理建议。",
+  axes: [
+    { id: "risk", name: "风险轴", poleA: "扫", poleB: "试", deciderQuestionId: "Q3" },
+    { id: "explain", name: "解释轴", poleA: "拆", poleB: "留", deciderQuestionId: "Q6" },
+    { id: "communicate", name: "沟通轴", poleA: "理", poleB: "情", deciderQuestionId: "Q9" },
+    { id: "boundary", name: "边界轴", poleA: "守", poleB: "灯", deciderQuestionId: "Q12" }
+  ],
+  questions: [
+    {
+      id: "Q1",
+      axisId: "risk",
+      text: "小奶龙在上小学，迷上说“那咋了，受着呗”，还用中性笔在胳膊上画画，假装纹身或伤口。你更像：",
+      options: [
+        { text: "不急着管，毕竟中二时期人皆有之，但是会半夜站在奶龙床边用镜片反光暗中观察", pole: "扫", score: 1 },
+        { text: "陪小奶龙画，问这图案叫什么、给谁看", pole: "试", score: 1 },
+        { text: "买可洗纹身贴，理解小奶龙的好奇心", pole: "试", score: 2 },
+        { text: "揍他！活动肩膀、动动脚腕，/*前往3个打卡点(bushi)*/", pole: "扫", score: 2 ,fire:4}
+      ]
+    },
+    {
+      id: "Q2",
+      axisId: "risk",
+      text: "高二，小奶龙想报一个陌生领域竞赛/夏令营，资料不全，可能白忙。你更像：",
+      options: [
+        { text: "你快先别瞎忙活了，给小奶龙一些专业人士的专业安排", pole: "扫", score: 2 ,fire : 1 },
+        { text: "把时间成本和报名条件列清楚，给小奶龙一些专业人士的专业建议", pole: "扫", score: 1 },
+        { text: "想报就报，白忙也是一种经验，给小奶龙一些专业团队的专业加油", pole: "试", score: 1 },
+        { text: "给奶龙一笔小预算，让他自己试水，更专业的团队，只有小奶龙一个人，一笔钱", pole: "试", score: 2 }
+      ]
+    },
+    {
+      id: "Q3",
+      axisId: "risk",
+      text: "小奶龙月考又跌了200名，回家说“老大，别问了”。你更像：",
+      options: [
+        { text: "仔细问小奶龙是态度原因、谈恋爱了还是学不会？", pole: "扫", score: 2 ,fire : 2},
+        { text: "和小奶龙一起分析错题和排名变化", pole: "扫", score: 1 },
+        { text: "引导他自己分析，相信他也想考好，说他在你心里是最棒的！", pole: "试", score: 1 , abstract : 1},
+        { text: "带小奶龙出门吃顿烤五花、大肥牛，安慰他成绩有起伏是正常的", pole: "试", score: 2 }
+      ]
+    },
+    {
+      id: "Q4",
+      axisId: "explain",
+      text: "小奶龙等着小眼睛，问你“太奶奶去哪了”。你更像：",
+      options: [
+        { text: "直接讲死亡是身体停止工作，小奶龙早晚要学会面对死亡", pole: "拆", score: 2 },
+        { text: "用绘本或自然循环的方式，从侧面讲清楚", pole: "拆", score: 1 },
+        { text: "说“她变成风了”，等他大点再细讲", pole: "留", score: 1 },
+        { text: "说“有些事长大就懂”，然后抱抱小奶龙", pole: "留", score: 2 }
+      ]
+    },
+    {
+      id: "Q5",
+      axisId: "explain",
+      text: "亲戚说小奶龙“不会叫人？白长这么大个，没礼貌”，小奶龙不服，气得肚子鼓鼓，变成奶蛙。你更像：",
+      options: [
+        { text: "皱着眉，拍拍小奶龙催他赶紧叫人 ",pole: "拆", score: 2 , fire : 1},
+        { text: "拍拍后背，回家解释亲戚的期待", pole: "拆", score: 1 },
+        { text: "说“没事，你有你的看法，礼貌慢慢学”", pole: "留", score: 1 },
+        { text: "不逼小奶龙叫，时间还长", pole: "留", score: 2 }
+      ]
+    },
+    {
+      id: "Q6",
+      axisId: "explain",
+      text: "小奶龙问“为什么大人明明不高兴还说没事”。你更像：",
+      options: [
+        { text: "拉着大吐苦水，谈成人社交里的权衡和场合", pole: "拆", score: 2 ,abstract:1 },
+        { text: "用具体例子拆“真话和体面”", pole: "拆", score: 1 },
+        { text: "说“你现在的直率很好，以后会懂”", pole: "留", score: 1 },
+        { text: "不解释，让他自己观察", pole: "留", score: 2 }
+      ]
+    },
+    {
+      id: "Q7",
+      axisId: "communicate",
+      text: "小奶龙说“我不想学了，反正学不会，不如辍学去放鸡”。你第一句更像：",
+      options: [
+        { text: "你别鸡屁股穿线了，净扯淡（拿起晾衣小夹）", pole: "理", score: 2 , abstract : 2 ,fire : 1},
+        { text: "跟小奶龙讲理，告诉他上学的好", pole: "理", score: 1 },
+        { text: "问问小奶龙是不是学校生活遇到了一些挫折，关心他是不是被欺负了", pole: "情", score: 1 },
+        { text: "加油，然后不多说，理解他只是遇到了困难，发发牢骚，不是真不想学", pole: "情", score: 2 }
+      ]
+    },
+    {
+      id: "Q8",
+      axisId: "communicate",
+      text: "小奶龙房门一关，门上贴“施工中，勿扰”。你更像：",
+      options: [
+        { text: "理解小奶龙，毕竟天闹地麻，孤独怎会是惩罚", pole: "情", score: 2 ,abstract : 10},
+        { text: "过十分钟发消息：要不要吃点东西", pole: "情", score: 1 },
+        { text: "好奇小奶龙在干什么，不让关门", pole: "理", score: 1 , fire : 1},
+        { text: "严肃地说：规则只有一条——不许熬夜", pole: "理", score: 2 }
+      ]
+    },
+    {
+      id: "Q9",
+      axisId: "communicate",
+      text: "老师在家长群 @ 你：“小奶龙的字放地上像是会自己爬走。”你更像：",
+      options: [
+        { text: "买各种字帖，制定计划", pole: "理", score: 2 },
+        { text: "回家和小奶龙对一遍作业标准", pole: "理", score: 1 },
+        { text: "先问小奶龙是不是时间太赶影响作业质量", pole: "情", score: 1 },
+        { text: "回家翻看小奶龙的作业本，感叹有我当年脚书的风范", pole: "情", score: 2 ,abstract : 1 }
+      ]
+    },
+    {
+      id: "Q10",
+      axisId: "boundary",
+      text: "小奶龙突然把朋友圈设成三天可见，手机屏幕朝下扣在桌上。你更像：",
+      options: [
+        { text: "好奇小奶龙在朋友圈发了什么，居然瞒着你", pole: "守", score: 1 },
+        { text: "想知道密码，怕小奶龙干坏事", pole: "守", score: 2 },
+        { text: "不查，但问最近有没有难受的事", pole: "灯", score: 1 },
+        { text: "完全归他，尊重小奶龙的隐私，除非他主动说", pole: "灯", score: 2 }
+      ]
+    },
+    {
+      id: "Q11",
+      axisId: "boundary",
+      text: "大一，小奶龙生活费月中见底，朋友圈发“吃土”。你更像：",
+      options: [
+        { text: "劝他少花，毕竟妈妈/爸爸工作赚钱也不容易", pole: "守", score: 2 },
+        { text: "帮助小奶龙养成理财习惯", pole: "守", score: 1 },
+        { text: "给固定额度，超了自己想办法", pole: "灯", score: 1 },
+        { text: "多给点吧，毕竟是咱自己的小奶龙", pole: "灯", score: 2 }
+      ]
+    },
+    {
+      id: "Q12",
+      axisId: "boundary",
+      text: "小奶龙说周末去外地看演唱会，同行有刚认识的网友，发来一句“放心啦他是个好人”。你更像：",
+      options: [
+        { text: "坚决反对，并要求小奶龙和网友断联", pole: "守", score: 2 ,fire:3},
+        { text: "帮他查安全攻略，约定报平安时间", pole: "守", score: 1 },
+        { text: "说清底线：不去偏僻地方、不去第二现场", pole: "灯", score: 1 },
+        { text: "给预算和一句“每天报个平安”，其余自己定", pole: "灯", score: 2 }
+      ]
+    }
+  ],
+  extraQuestions: [
+    {
+      id: "Q13",
+      text: "吵架了，小奶龙顶嘴说“你根本不懂我”。你更像：",
+      options: [
+        { text: "先深呼吸，说“那你教我懂”", fire: 0, abstract: 0 },
+        { text: "冷笑一声：“我不懂？你懂啥呀？那你解释给我听。”", fire: 1, abstract: 1 },
+        { text: "拍一下桌子：“再说一遍？”", fire: 2, abstract: 0 },
+        { text: "突然模仿小奶龙的语气:“你根本不懂我～”", fire: 0, abstract: 5 }
+      ]
+    },
+    {
+      id: "Q14",
+      text: "小奶龙把牛奶洒了一地，还嘎嘎乐。你更像：",
+      options: [
+        { text: "递抹布：“自己洒的自己擦”", fire: 0, abstract: 0 },
+        { text: "叹口气，默默拖地，嘴里念“我上辈子欠你的”", fire: 1, abstract: 1 },
+        { text: "提高音量：“长没长眼睛？”", fire: 2, abstract: 0 },
+        { text: "趴地上假装喝牛奶：“原来地板上的比杯子里的好喝”", fire: 0, abstract: 2 }
+      ]
+    },
+    {
+      id: "Q15",
+      text: "小奶龙说“别的同学都有最新款游戏本，就我没有”。你更像：",
+      options: [
+        { text: "满足小奶龙的愿望，能力范围之内他想要什么你都给他", fire: 0, abstract: 0 },
+        { text: "说“咱家什么条件你不知道？”", fire: 1, abstract: 1 },
+        { text: "直接一句“我，不欠你的？你怎么不比比成绩？”", fire: 4, abstract: 0 },
+        { text: "掏出自己旧手机：“先领我的传承”", fire: 0, abstract: 1 }
+      ]
+    },
+    {
+      id: "Q16",
+      text: "小奶龙考试前一天还在刷短视频。你更像：",
+      options: [
+        { text: "质问他到底想不想学（弓步压腿，开始热身）", fire: 6, abstract: 0 },
+        { text: "直接抢过手机没收，说“考完再给”", fire: 4, abstract: 1 },
+        { text: "不管，小奶龙可能需要放松一下紧绷的神经", fire: 2, abstract: 0 },
+        { text: "坐旁边一起看，说“这题考不考？3、2、1——上链接！”", fire: 0, abstract: 2 }
+      ]
+    },
+    {
+      id: "Q17",
+      text: "小奶龙说“我不想上学了，我想当颜值主播”，他觉得自己一定会火。你更像：",
+      options: [
+        { text: "上家伙事（掏夹子）（掏簸箕）（解皮带）", fire: 0, abstract: 0 },
+        { text: "和小奶龙王八瞪绿豆，陷入沉思", fire: 1, abstract: 3 },
+        { text: "英勇献身，自己给小奶龙跳一支舞，等待小奶龙求自己别发网上", fire: 1, abstract: 12 },
+        { text: "鼓励小奶龙尝试（但是内心隐隐担忧————中国人果然还是放不下学历啊~~~）", fire: 0, abstract: 3 }
+      ]
+    },
+    {
+      id: "Q18",
+      text: "小奶龙得意地说自己谈了女朋友，而且都把对方的名字画在了心脏上方（指指胸口右侧）。你更像：",
+      options: [
+        { text: "严肃地跟他讲人生观，并告诉他心脏在左边", fire: 1, abstract: 0 },
+        { text: "边擦拾边唠叨“下次别弄了”，并给奶龙做了抛光", fire: 1, abstract: 1 },
+        { text: "揪着他的领子问你（）不（）【————】（）", fire: 2, abstract: 0 },
+        { text: "冷笑着说：“那我还说啥了，这把给你俩在台球厅办个婚礼咯”", fire: 0, abstract: 2 }
+      ]
+    }
+  ],
+  results: [
+    {
+      id: "重门更漏型",
+      name: "重门更漏型",
+      hook: "重门锁夜，更漏数寒；规矩安好，暗河谁看。",
+      sceneLine: "小奶龙放学进门，你第一眼先看外皮、看衣着、看脸色，第三眼才问“饿不饿”。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你有原因地知情，不查手机。隐患早看见，但知情容易滑向监控。小建议：知情前说明原因和范围。",
+      egg: "你的爱有门闩，记得留一条人工通道。你的奶龙塑是一个开锁技师",
+      poleKey: "扫拆理守"
+    },
+    {
+      id: "驿路寒星型",
+      name: "驿路寒星型",
+      hook: "装满标点的地图，无法替他拓印足迹。",
+      sceneLine: "家长会你坐靠过道的关键位置，散会第一个走到老师面前问“我家奶龙最近哪步卡住”。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你保留空间，留灯不追。小奶龙有返回感，但太不追问时，像默认。小建议：留灯之外，约一个报平安时间。",
+      egg: "路标不替人走夜路，但会亮。你的奶龙塑是一个扫雷大师",
+      poleKey: "扫拆理灯"
+    },
+    {
+      id: "铜炉将熄型",
+      name: "铜炉将熄型",
+      hook: "炉火稳得住，人心为什么稳不住？",
+      sceneLine: "小奶龙说“没事”，你先把食物热上，再问“是真的没事，还是想先吃饭？”。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "恒温器也要显示自己的温度。你的奶龙塑是一个爱吃烤红薯的奶龙",
+      poleKey: "扫拆情守"
+    },
+    {
+      id: "长街孤灯型",
+      name: "长街孤灯型",
+      hook: "长街有雨灯照归，空巷无人影自随。",
+      sceneLine: "小奶龙晚归，你把门口灯打开，自己坐回沙发，不站窗边。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "路灯不追人，可它一直亮着。你的奶龙塑是一个守望先锋",
+      poleKey: "扫拆情灯"
+    },
+    {
+      id: "远楼望哨型",
+      name: "远楼望哨型",
+      hook: "风向能测，帆为什么收起不能？",
+      sceneLine: "小奶龙房间灯亮到很晚，你只看一眼门缝，不推门。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "望哨不常发报，发报就重要。你是一个瞭望塔",
+      poleKey: "扫留理守"
+    },
+    {
+      id: "檐雨知时型",
+      name: "檐雨知时型",
+      hook: "伞放在门口，沉默为什么还是淋湿？",
+      sceneLine: "下雨天小奶龙出门，你把伞放门口，只说“带伞”，不说“早回”。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "一次只报一个重点，比如“带伞”。你的奶龙塑在雨夜高架桥黑伞，虽然没人知道你怎么上去的",
+      poleKey: "扫留理灯"
+    },
+    {
+      id: "老树空膛型",
+      name: "老树空膛型",
+      hook: "老树空膛静，只收风声冷；年轮刻险处，回声不肯醒。",
+      sceneLine: "小奶龙说“别管我”，你在门外放一杯水，过十分钟再走。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "树洞不评价回声，但记得风从哪来。你的奶龙塑是一个头顶双开口树洞的奶龙",
+      poleKey: "扫留情守"
+    },
+    {
+      id: "门灯不灭型",
+      name: "门灯不灭型",
+      hook: "门灯不催客，霜路自留痕；风来无一语，夜去有微温。",
+      sceneLine: "小奶龙说“今晚住同学家”，你回“好”，然后把门灯留着。",
+      risk: "你的边界太紧，小奶龙会把在意听成盘问。小建议：可以多跟小奶龙告白你的在意。",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "门灯不问你几点回，它只是没关。你的奶龙塑是一个宿管奶龙。",
+      poleKey: "扫留情灯"
+    },
+    {
+      id: "校场执哨型",
+      name: "校场执哨型",
+      hook: "哨子吹得准，吹不动不肯起跑的心。",
+      sceneLine: "小奶龙起晚了，你只报时间，不替他穿鞋，也不替他请假。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "教练不下场替你跑，但会递水。你的奶龙塑是一个严格的体育老师。",
+      poleKey: "试拆理守"
+    },
+    {
+      id: "案头工期型",
+      name: "案头工期型",
+      hook: "表格填得满对失败的恐惧吗？",
+      sceneLine: "小奶龙写作业，你把任务清单贴墙上，自己拿本书坐旁边。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "留一格“今天不想按计划”，计划才像人写的。你的奶龙塑是一个j人",
+      poleKey: "试拆理灯"
+    },
+    {
+      id: "长亭添火型",
+      name: "长亭添火型",
+      hook: "火添得太满，他还找得到点火的手吗？",
+      sceneLine: "小奶龙比赛输了，你先递水，再问“想复盘，还是想先骂两句”。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "加完油，问一句“你想自己开，还是我陪一段”。你的奶龙塑是一个可以当应急食品的浮空向导。",
+      poleKey: "试拆情守"
+    },
+    {
+      id: "渡口收桨型",
+      name: "渡口收桨型",
+      hook: "渡口有风船自去，岸头无雨袖空留。",
+      sceneLine: "小奶龙第一次独自坐高铁，你送到进站口，不跟到检票口。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你习惯当下讲清，哪怕他半懂，但说太多像给小奶龙上课。小建议：解释之前可以先拥抱小奶龙。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "摆渡船最好的告别，是岸上有人挥手。你的奶龙塑是一个一直抱着自己小竹筏的奶龙",
+      poleKey: "试拆情灯"
+    },
+    {
+      id: "沙盘围城型",
+      name: "沙盘围城型",
+      hook: "沙盘城塌可重来，心里的城呢？",
+      sceneLine: "小奶龙说要摆摊卖手作，你先给一张小桌，不给一整套货架。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "沙盘里的坑，不叫失败，叫预演。你的奶龙塑是一个军事演习专家奶龙。",
+      poleKey: "试留理守"
+    },
+    {
+      id: "旧图多岔型",
+      name: "旧图多岔型",
+      hook: "路都标好了，迷路该怪图，还是怪自己？",
+      sceneLine: "小奶龙选科，你把资料摊一桌，最后说“你圈，我记”。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先厘清事实和规则，但像用道理把小奶龙封在水泥墙里。小建议：在约定规则前要及时安抚小奶龙",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "不替选，但可以标“我建议先看这条”。你的奶龙塑是一个带着厚片眼睛的专家奶龙。",
+      poleKey: "试留理灯"
+    },
+    {
+      id: "雪原篝火型",
+      name: "雪原篝火型",
+      hook: "雪原点火，近处微明；远心不暖夜不问。",
+      sceneLine: "小奶龙说想休学一年，你先问“火要添在哪”，不先问“以后怎么办”。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你有原因地知情，但知情容易滑向监视和控制。小建议：知情前要和小奶龙说明原因和范围。",
+      egg: "偶尔让小奶龙添一根柴。你的奶龙塑是一个穿着军装带着红围脖的老班长型奶龙。",
+      poleKey: "试留情守"
+    },
+    {
+      id: "纸鸢一线型",
+      name: "纸鸢一线型",
+      hook: "纸鸢借风，一线在手；你道放手，心却未收。",
+      sceneLine: "小奶龙说“我想去远一点的城市”，你问“线放多长你觉得舒服”。",
+      risk: "你的边界很松，但放手太干脆时，小奶龙可能听成“你不管我”。小建议：可以先跟小奶龙约定底线，再放飞小奶龙",
+      explain: "你相信时间会讲。留白有余地，但不说明时，小奶龙可能以为你不想聊。小建议：留白可以，但留一句“想问随时问”。",
+      communicate: "你先回应感受，小奶龙敢与你说话，但容易漏掉底线。小建议：安抚完小奶龙的情绪要及时约定规则。",
+      boundary: "你保留空间，但太不追问时，奶龙会理解成默认、弃置与放纵。小建议：跟小奶龙约定一个报平安的时间吧！",
+      egg: "风大时收一点，风小时放一点。你的奶龙塑是一个肤色黝黑的钓鱼佬奶龙。",
+      poleKey: "试留情灯"
+    }
+  ]
+};
+
+const extraTexts = {
+  fire: {
+    "低": "不太倾向用武力，这个家充满 peace。作者抱着四重奏手捧脆汁鸡叼着薯条如是说。你的武器是“先吃饭”，不是“先动手”。",
+    "中": "打是亲骂是爱呀！作者驮着一堆瓜子饮料矿泉水如是说道。你介于“讲道理”和“拍桌子”之间，像一壶快冲破盖子的开水。",
+    "高": "各种重大事情或者教育上都用打骂来管理，比较激进。作者环抱着手臂如是说道。打骂不是教育，是情绪短路；如果发现自己常走到这一步，建议找一次不带小奶龙的散步，想想别的方法。"
+  },
+  abstract: {
+    "低": "您真是个正经人，看来你是好好呵护的类型呀~ 作者在宿舍 loft 一层吃着麦香鸡说道。你的奶龙表情包库存可能不超过 10 张。",
+    "中": "欢乐轻松的家庭氛围，生活中会有小惊喜和爆梗。作者带着墨镜穿着黑西装挑着生发素如是说道。你家客厅可能随时变成脱口秀开放麦。",
+    "高": "请问您真的在认真答题吗？刚旷完早八、又熬过高数的作者被翅根辣到，蹲在老兵马扎上如是说道。你的抽象不是演的，是生活先大打出手的。"
+  }
+};
+
+function calcResult(answers) {
+  if (answers.length !== 12) throw new Error("answers 必须是 12 项");
+  const axisOrder = ["risk", "explain", "communicate", "boundary"];
+  const poles = {};
+
+  for (const axis of quiz.axes) {
+    const scores = { [axis.poleA]: 0, [axis.poleB]: 0 };
+    const axisQuestions = quiz.questions.filter(q => q.axisId === axis.id);
+
+    for (const q of axisQuestions) {
+      const qIndex = quiz.questions.findIndex(item => item.id === q.id);
+      const letter = answers[qIndex];
+      const option = q.options[letter.charCodeAt(0) - 65];
+      scores[option.pole] += option.score;
+    }
+
+    let winner;
+    if (scores[axis.poleA] === scores[axis.poleB]) {
+      const decider = quiz.questions.find(q => q.id === axis.deciderQuestionId);
+      const deciderIndex = quiz.questions.findIndex(item => item.id === decider.id);
+      const letter = answers[deciderIndex];
+      const option = decider.options[letter.charCodeAt(0) - 65];
+      winner = option.pole;
+    } else {
+      winner = scores[axis.poleA] > scores[axis.poleB] ? axis.poleA : axis.poleB;
+    }
+
+    poles[axis.id] = winner;
+  }
+
+  const poleKey = axisOrder.map(axisId => poles[axisId]).join("");
+  const result = quiz.results.find(item => item.poleKey === poleKey);
+
+  return {
+    poles,
+    poleKey,
+    resultId: result ? result.id : null
+  };
+}
+
+function calcMetrics(answers) {
+  // 火气值 / 抽象值：统一在全部 18 题上计算
+  // 方法：逐题归一化——每道能测该指标的题权重相等，题内各选项的相对强弱保留；
+  // 输出 0-100 指数，避免单题（如抽象值 10/12）独占权重，也让分母永远正确。
+  const allQs = [...quiz.questions, ...quiz.extraQuestions];
+  const fire = { sum: 0, n: 0 };
+  const abs = { sum: 0, n: 0 };
+
+  allQs.forEach((q, i) => {
+    const letter = answers[i];
+    if (!letter) return;
+    const opt = q.options[letter.charCodeAt(0) - 65];
+    if (!opt) return;
+
+    const fMax = Math.max.apply(null, q.options.map(o => o.fire || 0));
+    if (fMax > 0) { fire.n += 1; fire.sum += (opt.fire || 0) / fMax; }
+
+    const aMax = Math.max.apply(null, q.options.map(o => o.abstract || 0));
+    if (aMax > 0) { abs.n += 1; abs.sum += (opt.abstract || 0) / aMax; }
+  });
+
+  const pct = (r) => (r.n > 0 ? Math.round((r.sum / r.n) * 100) : 0);
+  const levelOf = (n) => (n <= 30 ? "低" : n <= 65 ? "中" : "高");
+
+  const firePct = pct(fire);
+  const absPct = pct(abs);
+  return {
+    fire: firePct,
+    abstract: absPct,
+    fireLevel: levelOf(firePct),
+    abstractLevel: levelOf(absPct),
+    fireCount: fire.n,
+    abstractCount: abs.n
+  };
+}
+
+/* ===== 页面交互 ===== */
+"use strict";
+
+const $ = (selector) => document.querySelector(selector);
+const LETTERS = ["A", "B", "C", "D"];
+const allQuestions = [...quiz.questions, ...quiz.extraQuestions];
+const state = { index: 0, answers: new Array(18).fill(null), locked: false };
+let currentResult = null;
+let currentCalc = null;
+let currentExtra = null;
+
+const startView = $("#startView");
+const quizView = $("#quizView");
+const resultView = $("#resultView");
+const quizCard = $("#quizCard");
+const questionText = $("#questionText");
+const optionsBox = $("#options");
+const qNumber = $("#qNumber");
+const progressCount = $("#progressCount");
+const progressBar = $("#progressSegments");
+const segments = [];
+
+for (let i = 0; i < 18; i += 1) {
+  const seg = document.createElement("span");
+  seg.className = "seg";
+  progressBar.appendChild(seg);
+  segments.push(seg);
+}
+
+function showView(name) {
+  startView.classList.toggle("is-active", name === "start");
+  quizView.classList.toggle("is-active", name === "quiz");
+  resultView.classList.toggle("is-active", name === "result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateProgress() {
+  const shown = Math.min(state.index + 1, 18);
+  progressCount.textContent = String(shown).padStart(2, "0") + " / 18";
+  progressBar.setAttribute("aria-valuenow", String(shown));
+  segments.forEach((seg, i) => {
+    seg.classList.toggle("done", i < state.index);
+    seg.classList.toggle("current", i === state.index && state.index < 18);
+  });
+}
+
+function renderQuestion() {
+  const question = allQuestions[state.index];
+  state.locked = false;
+  quizCard.classList.remove("is-locked");
+  qNumber.textContent = "Q" + String(state.index + 1).padStart(2, "0");
+  questionText.textContent = question.text;
+  optionsBox.innerHTML = "";
+
+  question.options.forEach((option, optionIndex) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option";
+    button.setAttribute("aria-label", "选项 " + LETTERS[optionIndex] + "：" + option.text);
+
+    const letter = document.createElement("span");
+    letter.className = "opt-letter";
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = LETTERS[optionIndex];
+
+    const text = document.createElement("span");
+    text.className = "opt-text";
+    text.textContent = option.text;
+
+    button.appendChild(letter);
+    button.appendChild(text);
+    button.addEventListener("click", () => chooseOption(optionIndex, button));
+    optionsBox.appendChild(button);
+  });
+
+  updateProgress();
+  quizCard.classList.remove("q-enter");
+  void quizCard.offsetWidth;
+  quizCard.classList.add("q-enter");
+}
+
+function chooseOption(optionIndex, selectedButton) {
+  if (state.locked) return;
+  state.locked = true;
+  state.answers[state.index] = LETTERS[optionIndex];
+  quizCard.classList.add("is-locked");
+
+  Array.from(optionsBox.children).forEach((button) => {
+    button.classList.toggle("selected", button === selectedButton);
+    button.setAttribute("aria-pressed", button === selectedButton ? "true" : "false");
+  });
+
+  window.setTimeout(() => {
+    state.index += 1;
+    if (state.index < 18) {
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 300);
+}
+
+function finishQuiz() {
+  state.locked = false;
+  segments.forEach((seg) => {
+    seg.classList.remove("current");
+    seg.classList.add("done");
+  });
+  progressCount.textContent = "18 / 18";
+  progressBar.setAttribute("aria-valuenow", "18");
+
+  const calc = calcResult(state.answers.slice(0, 12));
+  const result = quiz.results.find((item) => item.id === calc.resultId);
+  const extra = calcMetrics(state.answers);
+
+  if (!result) {
+    throw new Error("没有找到对应的结果类型");
+  }
+
+  currentCalc = calc;
+  currentResult = result;
+  currentExtra = extra;
+  renderResult(result, calc, extra);
+  showView("result");
+}
+
+function renderResult(result, calc, extra) {
+  $("#resultName").textContent = result.name;
+  $("#resultHook").textContent = result.hook;
+  $("#sceneText").textContent = result.sceneLine;
+  $("#eggText").textContent = result.egg;
+
+  const badgeMeta = [
+    ["风险", "risk"],
+    ["解释", "explain"],
+    ["沟通", "communicate"],
+    ["边界", "boundary"]
+  ];
+
+  $("#poleBadges").innerHTML = badgeMeta.map(([label, key]) => {
+    return '<span class="pole-pill">' + label + " <b>" + calc.poles[key] + "</b></span>";
+  }).join("");
+
+  const dimensionsMeta = [
+    {
+      key: "risk",
+      axis: "风险轴",
+      tone: "tone-risk",
+      icon: "i-scan",
+      titles: { "扫": "先看坑，再决定", "试": "先试水，再兜底" }
+    },
+    {
+      key: "explain",
+      axis: "解释轴",
+      tone: "tone-explain",
+      icon: "i-split",
+      titles: { "拆": "把话拆开讲", "留": "留白，等他自己懂" }
+    },
+    {
+      key: "communicate",
+      axis: "沟通轴",
+      tone: "tone-communicate",
+      icon: "i-heart",
+      titles: { "理": "先厘清，再回应", "情": "先接住，再讲事" }
+    },
+    {
+      key: "boundary",
+      axis: "边界轴",
+      tone: "tone-boundary",
+      icon: "i-door",
+      titles: { "守": "有原因地知道", "灯": "留灯，不追着问" }
+    }
+  ];
+
+  $("#dimensions").innerHTML = dimensionsMeta.map((dimension) => {
+    const pole = calc.poles[dimension.key];
+    return '<article class="dim-row">' +
+      '<div class="dim-icon ' + dimension.tone + '"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + dimension.icon + '" xlink:href="#' + dimension.icon + '"></use></svg></div>' +
+      '<div class="dim-body">' +
+        '<div class="dim-meta"><span class="dim-axis">' + dimension.axis + " · " + dimension.titles[pole] + '</span><span class="dim-pole">' + pole + "</span></div>" +
+        '<p class="dim-text">' + result[dimension.key] + "</p>" +
+      "</div></article>";
+  }).join("");
+
+  const levelClass = { "低": "level-low", "中": "level-mid", "高": "level-high" };
+  const fireLevel = $("#fireLevel");
+  const abstractLevel = $("#abstractLevel");
+  
+  $("#fireNum").textContent = extra.fire + " / 100";
+  $("#abstractNum").textContent = extra.abstract + " / 100";
+
+  $("#fireBar").style.width = "0%";
+  $("#abstractBar").style.width = "0%";
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      $("#fireBar").style.width = Math.min(100, Math.max(3, extra.fire)) + "%";
+      $("#abstractBar").style.width = Math.min(100, Math.max(3, extra.abstract)) + "%";
+    });
+  });
+
+  const fireBar = $("#fireBar");
+  const abstractBar = $("#abstractBar");
+  
+  const oldFireText = document.getElementById("fireText");
+  if (oldFireText) oldFireText.remove();
+  const oldAbstractText = document.getElementById("abstractText");
+  if (oldAbstractText) oldAbstractText.remove();
+
+  fireBar.closest('.stat-row').insertAdjacentHTML('beforeend', 
+    `<p id="fireText" style="font-size:13px; color:#75695b; margin-top:12px; line-height:1.6; clear:both;">${extraTexts.fire[extra.fireLevel]}</p>`
+  );
+  
+  abstractBar.closest('.stat-row').insertAdjacentHTML('beforeend', 
+    `<p id="abstractText" style="font-size:13px; color:#75695b; margin-top:12px; line-height:1.6; clear:both;">${extraTexts.abstract[extra.abstractLevel]}</p>`
+  );
+}
+
+function startQuiz() {
+  state.index = 0;
+  state.answers = new Array(18).fill(null);
+  state.locked = false;
+  segments.forEach((seg) => seg.classList.remove("done", "current"));
+  renderQuestion();
+  showView("quiz");
+}
+
+/* ===== 原生 Canvas 分享图（900 × 1200） ===== */
+const SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+const SERIF = '"Songti SC","STSong","Noto Serif CJK SC",serif';
+
+function canvasFont(weight, size, serif) {
+  return weight + " " + size + "px " + (serif ? SERIF : SANS);
+}
+
+function roundRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = "";
+  for (const char of Array.from(text)) {
+    const test = line + char;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = char;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawMeter(ctx, x, y, width, value, color) {
+  // value 为 0-100 指数，画 20 格，每格代表 5%
+  const total = 20;
+  const gap = 5;
+  const segmentWidth = (width - gap * (total - 1)) / total;
+  const filled = Math.round(((value || 0) / 100) * total);
+  for (let i = 0; i < total; i += 1) {
+    ctx.fillStyle = i < filled ? color : "#E9DFD0";
+    roundRect(ctx, x + i * (segmentWidth + gap), y, segmentWidth, 11, 4);
+    ctx.fill();
+  }
+}
+
+function createShareCanvas(result, calc, extra) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 1200;
+  const ctx = canvas.getContext("2d");
+  const W = 900;
+  const H = 1200;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#FBF4E8");
+  bg.addColorStop(0.58, "#F8EFDF");
+  bg.addColorStop(1, "#F3E3C9");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.globalAlpha = 0.58;
+  ctx.fillStyle = "#F5C84C";
+  ctx.beginPath();
+  ctx.arc(812, 54, 218, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 0.32;
+  ctx.strokeStyle = "#C6A232";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([3, 12]);
+  ctx.beginPath();
+  ctx.arc(812, 54, 260, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = 0.3;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.ellipse(110, 1052, 210, 70, -0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(185, 1013, 94, 50, -0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.shadowColor = "rgba(67,48,25,.16)";
+  ctx.shadowBlur = 38;
+  ctx.shadowOffsetY = 16;
+  ctx.fillStyle = "#FFFDF8";
+  roundRect(ctx, 56, 54, 788, 1092, 40);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = "rgba(63,49,33,.14)";
+  ctx.lineWidth = 2;
+  roundRect(ctx, 56, 54, 788, 1092, 40);
+  ctx.stroke();
+
+  ctx.fillStyle = "#F5C84C";
+  ctx.beginPath();
+  ctx.arc(128, 112, 13, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#28241E";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(119, 116);
+  ctx.lineTo(137, 116);
+  ctx.stroke();
+
+  ctx.fillStyle = "#28241E";
+  ctx.font = canvasFont(900, 30);
+  ctx.textAlign = "left";
+  ctx.fillText("养成TV", 152, 122);
+  ctx.font = canvasFont(700, 16);
+  ctx.fillStyle = "#75695B";
+  ctx.textAlign = "right";
+  ctx.fillText("m格测试 · 家庭天气报告", 792, 121);
+  ctx.textAlign = "left";
+
+  ctx.strokeStyle = "rgba(63,49,33,.16)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(108, 158);
+  ctx.lineTo(792, 158);
+  ctx.stroke();
+
+  const pillLabel = "你的家庭天气";
+  ctx.font = canvasFont(800, 18);
+  const pillWidth = ctx.measureText(pillLabel).width + 42;
+  ctx.fillStyle = "#FCE8B2";
+  roundRect(ctx, 108, 188, pillWidth, 42, 21);
+  ctx.fill();
+  ctx.fillStyle = "#765B17";
+  ctx.fillText(pillLabel, 129, 216);
+
+  ctx.fillStyle = "#28241E";
+  ctx.font = canvasFont(900, 60);
+  ctx.fillText(result.name, 108, 304);
+
+  ctx.fillStyle = "#66584A";
+  ctx.font = canvasFont(600, 26, true);
+  const hookLines = wrapCanvasText(ctx, result.hook, 668);
+  hookLines.forEach((line, i) => {
+    ctx.fillText(line, 108, 354 + i * 42);
+  });
+
+  const sceneTop = 354 + (hookLines.length - 1) * 42 + 31;
+  ctx.font = canvasFont(500, 23);
+  const sceneLines = wrapCanvasText(ctx, result.sceneLine, 620);
+  const sceneHeight = 68 + sceneLines.length * 38 + 18;
+  ctx.fillStyle = "#EFE0C5";
+  roundRect(ctx, 108, sceneTop, 684, sceneHeight, 24);
+  ctx.fill();
+
+  ctx.fillStyle = "#765B34";
+  ctx.font = canvasFont(800, 15);
+  ctx.fillText("你的独有场景", 136, sceneTop + 34);
+  ctx.strokeStyle = "rgba(118,91,52,.6)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(136, sceneTop + 48);
+  ctx.lineTo(750, sceneTop + 48);
+  ctx.stroke();
+
+  ctx.fillStyle = "#28241E";
+  ctx.font = canvasFont(700, 23);
+  sceneLines.forEach((line, i) => {
+    ctx.fillText(line, 136, sceneTop + 86 + i * 38);
+  });
+
+  const statsTop = sceneTop + sceneHeight + 28;
+  ctx.fillStyle = "#F8F3E9";
+  roundRect(ctx, 108, statsTop, 684, 226, 26);
+  ctx.fill();
+
+  ctx.fillStyle = "#75695B";
+  ctx.font = canvasFont(800, 15);
+  ctx.fillText("附加观测 / 全 18 题", 136, statsTop + 36);
+
+  function drawStat(label, level, value, color, rowTop) {
+    ctx.fillStyle = "#28241E";
+    ctx.font = canvasFont(800, 22);
+    ctx.fillText(label, 136, rowTop);
+    ctx.font = canvasFont(600, 14);
+    ctx.fillStyle = "#75695B";
+    ctx.textAlign = "right";
+    ctx.fillText(value + " / 100", 792, rowTop);
+    ctx.textAlign = "left";
+
+    const badgeWidth = 76;
+    const badgeX = 600;
+    const badgeY = rowTop - 30;
+    ctx.fillStyle = color === "#EA5C3D" ? "#FDE3D8" : "#E7F1F5";
+    roundRect(ctx, badgeX, badgeY, badgeWidth, 38, 19);
+    ctx.fill();
+    ctx.fillStyle = color === "#EA5C3D" ? "#AF3D27" : "#3E718B";
+    ctx.font = canvasFont(900, 23);
+    ctx.textAlign = "center";
+    ctx.fillText(level, badgeX + badgeWidth / 2, badgeY + 27);
+    ctx.textAlign = "left";
+  }
+
+  drawStat("火气值", extra.fireLevel, extra.fire, "#EA5C3D", statsTop + 86);
+  drawMeter(ctx, 136, statsTop + 102, 656, extra.fire, "#EA5C3D");
+  drawStat("抽象值", extra.abstractLevel, extra.abstract, "#5D9ABA", statsTop + 168);
+  drawMeter(ctx, 136, statsTop + 184, 656, extra.abstract, "#5D9ABA");
+
+  const chipsLabelY = statsTop + 226 + 36;
+  ctx.fillStyle = "#75695B";
+  ctx.font = canvasFont(800, 15);
+  ctx.fillText("四维坐标", 108, chipsLabelY);
+
+  const chipMeta = [
+    ["风险轴", calc.poles.risk],
+    ["解释轴", calc.poles.explain],
+    ["沟通轴", calc.poles.communicate],
+    ["边界轴", calc.poles.boundary]
+  ];
+  const chipsTop = chipsLabelY + 14;
+  const chipGap = 12;
+  const chipWidth = (684 - chipGap * 3) / 4;
+
+  chipMeta.forEach(([axis, pole], i) => {
+    const x = 108 + i * (chipWidth + chipGap);
+    ctx.fillStyle = "#F6EEE1";
+    roundRect(ctx, x, chipsTop, chipWidth, 64, 16);
+    ctx.fill();
+    ctx.fillStyle = "#75695B";
+    ctx.font = canvasFont(700, 12);
+    ctx.fillText(axis, x + 13, chipsTop + 23);
+    ctx.fillStyle = "#28241E";
+    ctx.font = canvasFont(900, 26);
+    ctx.fillText(pole, x + 13, chipsTop + 52);
+  });
+
+  const dividerY = chipsTop + 64 + 30;
+  ctx.strokeStyle = "rgba(63,49,33,.18)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(108, dividerY);
+  ctx.lineTo(792, dividerY);
+  ctx.stroke();
+
+  ctx.fillStyle = "#28241E";
+  ctx.font = canvasFont(900, 38);
+  ctx.fillText("养成TV", 108, dividerY + 52);
+  ctx.fillStyle = "#75695B";
+  ctx.font = canvasFont(600, 14);
+  ctx.fillText("家庭天气报告 · 结果仅供娱乐，不构成育儿建议", 108, dividerY + 80);
+  ctx.textAlign = "right";
+  ctx.fillText("YANGCHENG TV WEATHER STATION", 792, dividerY + 52);
+  ctx.textAlign = "left";
+
+  return canvas;
+}
+
+/* ===== 分享图弹层与下载 ===== */
+const shareOverlay = $("#shareOverlay");
+const sharePreview = $("#sharePreview");
+const shareDownload = $("#shareDownload");
+const saveBtn = $("#saveBtn");
+const shareClose = $("#shareClose");
+let lastFocus = null;
+
+function openShareModal() {
+  lastFocus = document.activeElement;
+  shareOverlay.classList.add("open");
+  shareOverlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  shareClose.focus();
+}
+
+function closeShareModal() {
+  shareOverlay.classList.remove("open");
+  shareOverlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+
+function saveResultImage() {
+  if (!currentResult || !currentCalc || !currentExtra) return;
+  const canvas = createShareCanvas(currentResult, currentCalc, currentExtra);
+  const dataUrl = canvas.toDataURL("image/png");
+  const filename = "养成TV-m格测试-" + currentResult.name + ".png";
+
+  sharePreview.src = dataUrl;
+  sharePreview.alt = "m格测试结果分享图：" + currentResult.name;
+  shareDownload.href = dataUrl;
+  shareDownload.download = filename;
+
+  openShareModal();
+
+  const tmpLink = document.createElement("a");
+  tmpLink.href = dataUrl;
+  tmpLink.download = filename;
+  document.body.appendChild(tmpLink);
+  tmpLink.click();
+  tmpLink.remove();
+}
+
+/* ===== 事件绑定与初始化 ===== */
+$("#startBtn").addEventListener("click", startQuiz);
+$("#restartBtn").addEventListener("click", startQuiz);
+saveBtn.addEventListener("click", saveResultImage);
+shareClose.addEventListener("click", closeShareModal);
+shareOverlay.addEventListener("click", (event) => {
+  if (event.target === shareOverlay) closeShareModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && shareOverlay.classList.contains("open")) {
+    closeShareModal();
+  }
+});
+
+updateProgress();
+
+</script>
+
+</body></html>
